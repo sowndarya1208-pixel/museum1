@@ -1,0 +1,175 @@
+/* Base Styles (Desktop First Approach) */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            color: white;
+        }
+        .nav-bar {
+            background-color: black;
+            border: 1px solid rgb(158, 175, 118);
+            border-radius: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 10px;
+            margin: 10px;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            justify-content: center;
+        }
+
+        /* Navigation Links */
+        .company, .Collections, .Menu, .Events, .Contact-now {
+            text-align: center;
+            color: rgb(185, 196, 98);
+            font-size: 15px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            flex-grow: 1;
+            flex-basis: auto;
+        }
+        .company { color: rgb(203, 209, 119); }
+        .Collections, .Menu, .Events { border: 1px solid whitesmoke; }
+        .Contact-now { background-color: rgb(11, 11, 10); border: 1px solid rgb(159, 163, 93); }
+        .company:hover, .Collections:hover, .Menu:hover, .Events:hover, .Contact-now:hover {
+            background-color: rgb(192, 207, 91);
+            color: rgb(8, 7, 7);
+            cursor: pointer;
+        }
+
+        /* Section Styling (Using percentages for fluidity) */
+        .section1, .section2, .section4, .section5 {
+            background-color: blanchedalmond;
+            border-radius: 20px;
+            margin-top: 5px;
+            position: relative;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .section1 {
+            display: flex;
+            flex-direction: column;
+            width: calc(50% - 30px);
+            min-width: 400px;
+            height: 900px;
+        }
+        .section2 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            width: 100%;
+            height: 600px;
+        }
+        .section4, .section5 {
+            display: flex;
+            flex-wrap: wrap;
+            width: 100%;
+            height: auto;
+            
+        }
+        
+        .heading1, .heading2, .heading4, .heading5 {
+            color: black;
+            font-weight: lighter;
+            margin: 10px 0;
+        }
+        .paragraph1, .paragraph2 {
+            color: black;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        .text-container span { color: black; display: block; margin-bottom: 5px; }
+        p { color: rgb(12, 12, 12); }
+
+        /* Images (Using placeholders as local paths won't load) */
+        .image1,.image4, .image5 {
+            border-radius: 20px;
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        .image2{
+            width:500px; height:400px;
+        }
+        .image1 { max-height: 70%; }
+        .image4{ width: 45%; margin: 10px; }
+         .image5{
+    border-radius:50%;
+    width:200px;
+    height:200px;  
+    position:sticky; top: 0;
+    right: 0;
+    float: right; 
+    margin-left:70%;
+   }
+        /* Box Layouts */
+        .box1, .box2, .box4, .box5 {
+            padding: 10px;
+        }
+        .box2, .box4, .box5 { width: 45%; }
+
+        /* Arrows and Buttons */
+        .next-arrow, .next-arrow2 {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            font-size: 40px;
+            color: rgb(10, 10, 10);
+            text-decoration: none;
+        }
+        span{
+            color:black;
+        }
+        .start-btn, .start-btn2 { color: black; position: absolute; bottom: 30px; left: 20px; }
+
+        hr { border-color: black; }
+
+        /* --- Media Queries for Responsiveness --- */
+
+        /* For screens smaller than 768px (Tablets and large phones) */
+        @media (max-width: 768px) {
+            .section1 {
+                width: 100%;
+                height: auto;
+            }
+            .section2, .section4, .section5 {
+                flex-direction: column;
+                height: auto;
+            }
+            .box2, .image-container, .box4, .image4, .box5, .image5 {
+                width: 100%;
+                margin: 0 0 15px 0;
+            }
+        }
+
+        /* For screens smaller than 576px (Mobile Phones) */
+        @media (max-width: 576px) {
+            .nav-bar {
+                flex-direction: column;
+            }
+            .company, .Collections, .Menu, .Events, .Contact-now {
+                margin: 5px 0;
+            }
+            .section1 {
+                 min-width: unset;
+            }
+            .start-btn, .start-btn2 {
+                position: static;
+                margin-top: 20px;
+                padding-left: 0;
+            }
+             .next-arrow, .next-arrow2 {
+                position: static;
+                display: inline-block;
+                margin-left: 10px;
+             }
+        }
